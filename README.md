@@ -82,10 +82,9 @@ src/predictive_activation/
   stress_generator.py  synthetic Kafka load generator
   train/forecaster.py  trains the LSTM or GRU (--arch)
   train/rl_agent.py    trains the DQN polling agent
-models/                trained checkpoints and ONNX graphs
-data/                  recorded Mininet telemetry
-benchmarks/            results.json (inference benchmarks), autoscale/ (experiment output)
-legacy/sdn/            os-ken controller + Mininet topology (Linux only)
+models/                trained checkpoints and ONNX graphs (gitignored; see models/README.md)
+data/                  datasets (gitignored; see data/README.md)
+benchmarks/            results.json (inference benchmarks), autoscale/ (summary & matched-cost output)
 tests/                 pytest suite (no Kafka or Mininet needed)
 ```
 
@@ -123,18 +122,9 @@ streamlit run src/predictive_activation/dashboard.py
 
 Open http://localhost:8501 and choose **Live Streaming & Self-Healing**. Or run everything in containers with `docker compose up --build`, then start the replay simulator against `localhost:9092`.
 
-### 4. SDN pipeline, real network (Linux with Mininet + Open vSwitch)
+### 4. Retrain the SDN models
 
-```bash
-pip install -e ".[sdn]"
-python -m predictive_activation.service
-os-ken-manager legacy/sdn/simple_switch_13.py legacy/sdn/predictive_controller.py
-sudo python3 legacy/sdn/custom_topo.py
-./legacy/sdn/traffic.sh
-streamlit run src/predictive_activation/dashboard.py
-```
-
-### 5. Retrain the SDN models
+Model weights (`models/*.pth`, `models/*.onnx`, `models/*.zip`) and `data/telemetry_dataset.csv` are gitignored. Place `telemetry_dataset.csv` in `data/` (from GitHub Releases or the `sdn-course-project` branch) and run:
 
 ```bash
 python -m predictive_activation.train.forecaster --arch lstm
@@ -143,7 +133,7 @@ python -m predictive_activation.train.rl_agent
 python -m predictive_activation.optimize          # writes benchmarks/results.json
 ```
 
-### 6. Tests
+### 5. Tests
 
 ```bash
 ruff check src tests
@@ -161,11 +151,9 @@ CI runs both on every push and pull request.
 
 ---
 
----
-
 ## Origins: the SDN course project
 
-The original project predicted link congestion in a Mininet/Open vSwitch network and rerouted flows through a Kafka → FastAPI → os-ken control loop. It is preserved unchanged on the [`sdn-course-project`](https://github.com/GIlbertoRCP/Predictive_Activation/tree/sdn-course-project) branch; the cleaned-up version lives under `legacy/sdn/` and the shared package.
+The original project predicted link congestion in a Mininet/Open vSwitch network and rerouted flows through a Kafka → FastAPI → os-ken control loop. The Mininet/os-ken SDN controller code is preserved on the [`sdn-course-project`](https://github.com/GIlbertoRCP/Predictive_Activation/tree/sdn-course-project) branch; the Kafka streaming and inference stack remains in `src/predictive_activation/`.
 
 ### SDN findings
 
@@ -250,7 +238,7 @@ The project implements a decoupled, event-driven streaming pipeline:
 | Reinforcement learning | Stable-Baselines3 DQN, Gymnasium |
 | Inference optimization | ONNX, ONNX Runtime dynamic INT8 quantization |
 | Dashboard | Streamlit, Altair, Graphviz |
-| SDN (legacy) | os-ken 3.1.1, Mininet, Open vSwitch |
+| SDN (archived) | os-ken 3.1.1, Mininet, Open vSwitch (on `sdn-course-project` branch) |
 
 ---
 

@@ -15,7 +15,7 @@ This document describes the streaming architecture of the **Predictive Network T
 | CSV replay into Kafka | `src/predictive_activation/replay_simulator.py` |
 | Kafka load generator | `src/predictive_activation/stress_generator.py` |
 | Streamlit dashboard | `src/predictive_activation/dashboard.py` |
-| os-ken controller, Mininet topology (Linux only) | `legacy/sdn/` |
+| os-ken controller, Mininet topology (archived) | `sdn-course-project` branch |
 
 ---
 
@@ -32,7 +32,7 @@ The architecture decouples network state acquisition, deep learning congestion f
                                      │ OpenFlow Port/Queue Stats & Echo Reply
                                      ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                    os-ken SDN Controller (legacy/sdn)                    │
+│                os-ken SDN Controller (sdn-course-project)                │
 │         - Asynchronous Greenlet Worker Pools                            │
 │         - Non-blocking OpenFlow Echo Latency Measurement                │
 └────────────────────────────────────┬────────────────────────────────────┘

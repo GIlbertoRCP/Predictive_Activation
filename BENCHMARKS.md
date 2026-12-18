@@ -102,4 +102,4 @@ Measured against PyTorch FP32 on all 24,909 windows in the dataset:
 ## 5. Not yet re-measured
 
 - **Kafka producer throughput.** Run `python -m predictive_activation.stress_generator --rate 50000 --duration 10` against `docker compose up -d kafka`. It measures what the producer sends, not consumer lag or end-to-end delivery.
-- **End-to-end control-loop latency** (switch stats → decision → flow rule). This needs the Linux/Mininet setup in `legacy/sdn/`.
+- **End-to-end control-loop latency** (switch stats → decision → flow rule). This needs the Linux/Mininet setup archived on the `sdn-course-project` branch.

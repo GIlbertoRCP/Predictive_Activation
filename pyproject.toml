@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "predictive-activation"
 version = "0.1.0"
-description = "Predictive telemetry: streaming LSTM/GRU forecasting, RL polling control, and ONNX/INT8 edge inference over Kafka."
+description = "Forecast-driven autoscaling benchmark plus streaming LSTM/GRU forecasting, RL polling control, and ONNX/INT8 inference over Kafka."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
@@ -36,8 +36,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Original SDN controller (Linux only, see legacy/sdn/)
-sdn = ["os-ken==3.1.1", "eventlet==0.35.2"]
 dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
 
 [tool.setuptools.packages.find]
@@ -55,7 +53,6 @@ filterwarnings = [
 [tool.ruff]
 line-length = 130
 target-version = "py311"
-extend-exclude = ["legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
